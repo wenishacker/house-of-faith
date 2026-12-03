@@ -2,7 +2,9 @@
 window.Music = (function () {
   let ctx, master, musicBus, sfxBus, reverb, padFilter, started = false, mood = 'warm', vol = 0.55, muted = false;
   let chordIdx = 0, timers = [];
-  const song = new Audio('audio/fade-into-you.mp3'); song.loop = true; song.preload = 'auto';
+  const song = document.getElementById('song') || new Audio('audio/fade-into-you.mp3'); song.loop = true;
+  const playSong = () => { if (!song.paused) return; const p = song.play(); if (p) p.catch(() => {}); };
+  ['pointerdown', 'keydown', 'touchstart'].forEach(ev => addEventListener(ev, () => { if (started && !muted) playSong(); }, { capture: true }));
   const N = n => 440 * Math.pow(2, (n - 69) / 12);
   const MOODS = {
     warm: { chords: [[50, 57, 62, 66, 69], [47, 54, 59, 62, 66], [43, 50, 55, 59, 62], [45, 52, 57, 61, 64]], scale: [74, 76, 78, 81, 83, 86, 88], cutoff: 1500 },
@@ -59,13 +61,14 @@ window.Music = (function () {
   }
   function applyVol() { song.volume = muted ? 0 : Math.min(1, vol * (mood === 'dark' ? 0.55 : 1)); if (!ctx) return; master.gain.cancelScheduledValues(ctx.currentTime); master.gain.linearRampToValueAtTime(muted ? 0 : vol, ctx.currentTime + 1.2); }
   return {
-    start() { if (started) { ctx.resume(); song.play().catch(()=>{}); return; } init(); started = true; ctx.resume(); applyVol(); song.play().catch(()=>{}); },
+    start() { playSong(); if (started) { ctx && ctx.resume(); return; } started = true; applyVol(); try { init(); ctx.resume(); applyVol(); } catch (e) {} },
+    song,
     setMood(m) {
       if (!MOODS[m] || m === mood) return; mood = m; chordIdx = 0; applyVol();
       if (ctx) padFilter.frequency.linearRampToValueAtTime(MOODS[m].cutoff, ctx.currentTime + 3);
     },
     setVolume(v) { vol = v; applyVol(); },
-    toggleMute() { muted = !muted; applyVol(); return muted; },
+    toggleMute() { muted = !muted; applyVol(); if (!muted) playSong(); return muted; },
     whoosh(dark) {
       if (!ctx) return; const t = ctx.currentTime, len = ctx.sampleRate * 2, b = ctx.createBuffer(1, len, ctx.sampleRate), d = b.getChannelData(0);
       for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
