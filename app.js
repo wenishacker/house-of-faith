@@ -201,6 +201,7 @@
     const groups = [['Person', 'People of influence'], ['Milestone', 'Significant milestones'], ['Gift', 'Spiritual gifts'], ['Blessing', 'Blessings'], ['Sin', 'Generational sins'], ['History', 'Family history']];
     const s = IT.regents;
     let h = `<div class="key-sec"><h3>The singular symbol · ${esc(s.title)}</h3><p class="key-sym">${esc(s.why)}</p><p style="color:var(--muted);font-size:14px;line-height:1.6">${esc(s.body)}</p></div>`;
+    if (window.BRIDESHEAD) h += `<div class="key-sec"><h3>Connections to Brideshead Revisited</h3><div class="key-grid">` + BRIDESHEAD.map(c => `<div class="key-item lit"><b>${esc(c.t)}</b><p>${esc(c.b)}</p></div>`).join('') + '</div></div>';
     groups.forEach(([k, label]) => {
       let ids = allItems.filter(i => IT[i].kind === k); if (k === 'Milestone') ids.sort((a, b) => IT[a].n - IT[b].n);
       h += `<div class="key-sec"><h3>${label}</h3><div class="key-grid">` + ids.map(i => `<div class="key-item" data-id="${i}"><b>${esc(IT[i].title)}</b><p>${esc(IT[i].body)}</p>${IT[i].why ? `<p style="margin-top:8px"><i>${esc(IT[i].why)}</i></p>` : ''}<div class="where">Found in: ${SC[sceneOf(i)].name}</div></div>`).join('') + '</div></div>';
@@ -210,6 +211,7 @@
     $('#key').classList.add('on');
   }
   $('#keyBtn').onclick = openKey;
+  $('#printKey').onclick = () => window.print();
 
   // ---------- Edit mode ----------
   let editing = false;

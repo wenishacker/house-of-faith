@@ -102,18 +102,18 @@ window.ITEMS = {
     why: 'The stove. Feeding people and making room for them at the table is what compassion looks like in our house.' },
   health: { kind: 'Blessing', title: 'Blessing: Health',
     body: 'My family has been blessed with health.',
-    why: 'The window over the sink. Daily, ordinary health is something we can easily take for granted. My mom is the only person with a medical-affiliated job as a nurse and is always there to help us stay in good shape and health.' },
+    why: 'The window over the sink. Daily, ordinary health is something we can easily take for granted. My mom is a nurse, the only one in our family with a medical job, and she is always there to help us stay healthy.' },
   tucker: { kind: 'Person', title: 'John Tucker, my teacher', photo: 'img/p/tucker.jpg',
-    body: 'His teaching is so good. It made me rethink my faith in a correct way, not that there is only one correct way, but rethinking how I think of who God is and what He means to me.',
+    body: 'His teaching is so good. It made me rethink my faith in a correct way. Not that there is only one correct way, but it made me rethink who God is and what He means to me.',
     why: 'The windows. His teaching let new light into the way I see God.' },
   hunter: { kind: 'Person', title: 'Hunter Praytor, my friend', photo: 'img/p/hunter.jpg',
     body: 'Hunter made me really question who God is, which leads me to yearning and constant questioning.',
     why: 'The couch where we hang out and talk. That\u2019s where the real, raw and honest questions come up, and they keep me seeking for more and more truth. The more convincing the questions, the more I see how dark my soul really is and how much I really need God.' },
   m4: { kind: 'Milestone', n: 4, title: 'Milestone 4: John Tucker\u2019s teaching this year',
-    body: 'Honestly, the whole semester is a milestone on its own. John Tucker\u2019s teaching this entire year has brought me closer to my faith.',
+    body: 'Honestly, the whole semester is a milestone on its own. John Tucker\u2019s teaching this entire semester has brought me closer to my faith.',
     why: 'The ceiling fan, turning the whole time. This milestone isn\u2019t one moment; it\u2019s a whole semester that kept moving.' },
   intelligence: { kind: 'Gift', title: 'Gift: Intelligence',
-    body: 'My dad and mom have passed down a gift of intelligence to think on our own very well.',
+    body: 'My mom and dad have passed down a gift of intelligence: the ability to think well for ourselves.',
     why: 'The screen on my wall where I hear Bible verses every morning, because that\u2019s real intelligence and wisdom I need to hear. Thinking hard about God is one of the ways my family loves Him.' },
   discernment: { kind: 'Gift', title: 'Gift: Discernment',
     body: 'Discernment is the gift of telling what to do after difficult circumstances.',
@@ -133,9 +133,9 @@ window.ITEMS = {
   control: { kind: 'Sin', title: 'Struggle: Control',
     body: 'Control issues are a pattern my family struggles with.',
     why: 'The big fan overhead. It moves the air whether I like it or not. Some things aren\u2019t mine to control, and letting go is the hard part.' },
-  m3: { kind: 'Milestone', n: 3, title: 'Milestone 3: Giving my Life to Christ', dark: true,
+  m3: { kind: 'Milestone', n: 3, title: 'Milestone 3: Giving My Life to Christ', dark: true,
     body: 'In this very room, my darkest and my greatest and lightest thoughts came to mind. God saved me while I was begging for forgiveness and crying to Him. I looked through that window at the full moon while I was on my knees in the shallow light.',
-    why: '' },
+    why: 'This milestone is placed in the actual room where it happened. The point sits on the window I looked through at the full moon while I was on my knees. I put it at the end of the dark hallway because it came out of my darkest thoughts, but it is also the place where God saved me.' },
   candle: { kind: 'Detail', title: 'Light in the hallway', dark: true,
     body: 'Even in the dark part of the house, some light still reaches the wall.',
     why: 'It shows that God was present in this part of my story too.' },
@@ -151,3 +151,10 @@ window.ITEMS = {
 };
 
 window.TOUR = ['exterior','regents','m5','mom','dad','kennedi','m1','compassion','health','momside','dadside','faithfamily','laity','service','prayers','control','tucker','hunter','m4','m2','light','intelligence','discernment','pride','candle','m3','ceiling'];
+
+window.BRIDESHEAD = [
+  { t: 'Brideshead and my house', b: 'In Brideshead Revisited, the house at Brideshead holds the Flyte family\u2019s Catholic faith across generations, and Charles keeps being drawn back to it. I built my map as my own house for the same reason: the faith in my family lives in the rooms where we actually live.' },
+  { t: 'A twitch upon the thread', b: 'Cordelia uses Father Brown\u2019s image of a \u201ctwitch upon the thread\u201d: God can let a person wander far away and still bring them back. My weeks of doubt (Milestone 2) and the night I gave my life to Christ (Milestone 3) were my own twitch upon the thread.' },
+  { t: 'The lamp in the chapel', b: 'At the end of the novel, Charles finds the small red lamp burning again in the Brideshead chapel. The single light in my dark room and the light in the hallway play the same role: even in the darkest part of the house, the light is not out.' },
+  { t: 'Coming back later', b: 'Lord Marchmain returns to his faith at the very end of his life. On my dad\u2019s side, my grandfather Sewell and Mike also came to the Catholic faith later, which is why that side of my dining table has chairs that were \u201cpulled up later.\u201d' }
+];

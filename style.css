@@ -165,3 +165,17 @@ body.editing #progress,body.editing #tooltip{opacity:0!important}
   #progress{left:14px;bottom:14px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+
+.key-item.lit{cursor:default}
+@media print{
+  body{overflow:visible;background:#fff;color:#000}
+  body>*:not(#key){display:none!important}
+  #key{position:static;opacity:1;background:none;backdrop-filter:none;display:block}
+  #key .ov-inner{width:auto;max-height:none;overflow:visible;background:none;border:0;padding:0;color:#000}
+  #key .close,#printKey{display:none}
+  .key-item{background:none;border:1px solid #bbb;break-inside:avoid}
+  .key-item p,.key-sym,.key-item .where{color:#222!important}
+  .key-item p i{color:#000}
+  .key-sec h3,.eyebrow{color:#000}
+  .key-grid{grid-template-columns:1fr 1fr}
+}
