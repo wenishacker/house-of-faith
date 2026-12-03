@@ -2,6 +2,7 @@
 window.Music = (function () {
   let ctx, master, musicBus, sfxBus, reverb, padFilter, started = false, mood = 'warm', vol = 0.55, muted = false;
   let chordIdx = 0, timers = [];
+  const song = new Audio('audio/fade-into-you.mp3'); song.loop = true; song.preload = 'auto';
   const N = n => 440 * Math.pow(2, (n - 69) / 12);
   const MOODS = {
     warm: { chords: [[50, 57, 62, 66, 69], [47, 54, 59, 62, 66], [43, 50, 55, 59, 62], [45, 52, 57, 61, 64]], scale: [74, 76, 78, 81, 83, 86, 88], cutoff: 1500 },
@@ -56,11 +57,11 @@ window.Music = (function () {
     const gap = mood === 'dark' ? 3200 + Math.random() * 3500 : 1400 + Math.random() * 2600;
     timers.push(setTimeout(melody, gap));
   }
-  function applyVol() { if (!ctx) return; master.gain.cancelScheduledValues(ctx.currentTime); master.gain.linearRampToValueAtTime(muted ? 0 : vol, ctx.currentTime + 1.2); }
+  function applyVol() { song.volume = muted ? 0 : Math.min(1, vol * (mood === 'dark' ? 0.55 : 1)); if (!ctx) return; master.gain.cancelScheduledValues(ctx.currentTime); master.gain.linearRampToValueAtTime(muted ? 0 : vol, ctx.currentTime + 1.2); }
   return {
-    start() { if (started) { ctx.resume(); return; } init(); started = true; ctx.resume(); applyVol(); pad(); setTimeout(melody, 1800); },
+    start() { if (started) { ctx.resume(); song.play().catch(()=>{}); return; } init(); started = true; ctx.resume(); applyVol(); song.play().catch(()=>{}); },
     setMood(m) {
-      if (!MOODS[m] || m === mood) return; mood = m; chordIdx = 0;
+      if (!MOODS[m] || m === mood) return; mood = m; chordIdx = 0; applyVol();
       if (ctx) padFilter.frequency.linearRampToValueAtTime(MOODS[m].cutoff, ctx.currentTime + 3);
     },
     setVolume(v) { vol = v; applyVol(); },
@@ -74,6 +75,6 @@ window.Music = (function () {
       s.connect(f).connect(g).connect(sfxBus); s.start(t);
       if (dark) { const o = ctx.createOscillator(), og = ctx.createGain(); o.frequency.value = 41; og.gain.setValueAtTime(0, t); og.gain.linearRampToValueAtTime(0.18, t + 0.6); og.gain.linearRampToValueAtTime(0, t + 3); o.connect(og).connect(sfxBus); o.start(t); o.stop(t + 3.2); }
     },
-    chime() { if (!ctx) return; const s = MOODS[mood].scale; note(s[s.length - 1], 0.08); note(s[s.length - 3], 0.06, 0.12); }
+    chime() {}
   };
 })();
