@@ -106,7 +106,7 @@ window.ITEMS = {
   tucker: { kind: 'Person', title: 'John Tucker, my teacher', photo: 'img/p/tucker.jpg',
     body: 'His teaching is so good. It made me rethink my faith in a correct way. Not that there is only one correct way, but it made me rethink who God is and what He means to me.',
     why: 'The windows. His teaching let new light into the way I see God.' },
-  hunter: { kind: 'Person', title: 'Hunter Praytor, my friend', photo: 'img/p/hunter.jpg',
+  hunter: { kind: 'Person', title: 'Hunter Praytor, my friend', photo: 'img/p/hunter2.jpg',
     body: 'Hunter made me really question who God is, which leads me to yearning and constant questioning.',
     why: 'The couch where we hang out and talk. That\u2019s where the real, raw and honest questions come up, and they keep me seeking for more and more truth. The more convincing the questions, the more I see how dark my soul really is and how much I really need God.' },
   m4: { kind: 'Milestone', n: 4, title: 'Milestone 4: John Tucker\u2019s teaching this year',
